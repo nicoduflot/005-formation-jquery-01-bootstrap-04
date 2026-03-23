@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap 4 - JQuery - Legacy</title>
+    <link rel="stylesheet" media="all" href="./css/bootstrap-4.6.2.css" />
+    <!-- Permet d'utiliser bootstrap-4.6.2.js, car ce fichier à besoin de JQuery -->
+    <script src="./js/jquery-3.5.1.js"></script>
+    <!-- Sans ce fichier, impossible d'utiliser les dropdown ou les tooltips -->
+    <script src="./js/popper-1.16.1.js"></script>
+    <!-- Pour ne pas avoir a charger Popper, il est possible de ne charger que le fichier bootstrap.bundle.js, il inclu popper directement. Mais avec Bootstrap 4, JQuery reste obligatoire -->
+    <script src="./js/bootstrap-4.6.2.js"></script>
+    <script src="./js/index-bs4.js" defer></script>
+    <link rel="stylesheet" media="screen" href="./css/index-bs4.css" />
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">Mon asso</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">BS 4 <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index.html">Index js</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index-jq.html">Index jq</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown"
+                            aria-expanded="false">
+                            Dropdown
+                        </a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="#">Action</a>
+                            <a class="dropdown-item" href="#">Another action</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#">Something else here</a>
+                        </div>
+                    </li>
+                </ul>
+                <form class="form-inline my-2 my-lg-0">
+                    <input class="form-control mr-sm-2" type="search" placeholder="Recherche" aria-label="Recherche">
+                    <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Recherche</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <main class="container">
+        <aside class="conteneur">
+            <div id="last-info" class="alert alert-info alert-dismissible fade d-none my-2" role="alert">
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem repudiandae atque voluptatem
+                    reiciendis quod! Rem error animi, corrupti laudantium officia, ipsa suscipit nobis maiores eius
+                    aperiam dolor et molestiae architecto!
+                </p>
+                <p>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                </p>
+            </div>
+        </aside>
+        <h2>Actualités de l'association</h2>
+        <p>
+            <button role="button" class="btn btn-info" id="welcomeButton">Bienvenue</button>
+        </p>
+        <p>
+            <button role="button" class="btn btn-info" id="info">Afficher informations</button>
+        </p>
+        <p>
+            <button role="button" id="loadArticles" class="btn btn-success">Charger les articles</button>
+        </p>
+        <div id="loader" class="text-center my-3 d-none">
+            <div class="spinner-border text-primary" role="status">
+                <span class="sr-only">Chargement...</span>
+            </div>
+        </div>
+        <section id="articles" class="row">
+        </section>
+    </main>
+</body>
+
+</html>
